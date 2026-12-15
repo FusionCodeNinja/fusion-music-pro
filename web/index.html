@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Music Pro</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<script src="viz.js" defer></script>
+<script src="smartdj.js" defer></script>
+<script src="mixplan.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" class="logo-bg"/><path d="M7 16v0M10.5 12v8M14 9v14M17.5 11v10M21 7v18M24.5 12v8" class="logo-mark"/></svg>
+      <h1>Fusion <span>Music</span> <b>Pro</b></h1>
+    </div>
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" placeholder="Search songs, artists, albums, genres, folders" autocomplete="off" spellcheck="false" aria-label="Search">
+    </div>
+    <div class="topacts">
+      <button type="button" class="tbtn2" id="queueBtn" title="Up next (Q)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h8M18 15v6l4-3z"/></svg><span>Up next</span></button>
+      <button type="button" class="icon" id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+      <button type="button" class="icon" id="lookBtn" title="Look: themes, colours, text size" aria-label="Look"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.2-4-7.7-9-7.7Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button>
+      <button type="button" class="icon" id="helpBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17v.2"/></svg></button>
+    </div>
+  </header>
+
+  <div class="missing" id="missing" hidden></div>
+
+  <div class="body">
+    <aside class="side" id="side" aria-label="Library"></aside>
+    <main class="main" id="main">
+      <div class="viewhead" id="viewhead"></div>
+      <div class="view" id="view"></div>
+    </main>
+    <aside class="queue" id="queue" aria-label="Up next" data-drop="queue"></aside>
+  </div>
+
+  <section class="np" id="np" aria-label="Now playing" data-drop="play">
+    <div class="npbg" id="npbg"></div>
+    <div class="nprow">
+      <div class="npart" id="npArt"></div>
+      <div class="npinfo">
+        <div class="nptitle" id="npTitle">Nothing playing</div>
+        <div class="npsub" id="npSub">Double-click a song to start. Fusion Music mixes each song into the next.</div>
+        <div class="npnext" id="npNext"></div>
+      </div>
+      <div class="npctl">
+        <button type="button" class="ctl" id="shuffleBtn" title="Shuffle (S)" aria-pressed="false" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+        <button type="button" class="ctl" id="prevBtn" title="Previous (Ctrl+Left)" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8zM5 19V5"/></svg></button>
+        <button type="button" class="ctl big" id="playBtn" title="Play / pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+        <button type="button" class="ctl" id="nextBtn" title="Next, with a quick mix (Ctrl+Right)" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m5 4 10 8-10 8zM19 5v14"/></svg></button>
+        <button type="button" class="ctl" id="repeatBtn" title="Repeat (R)" aria-label="Repeat" data-mode="off"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><i id="repeatOne">1</i></button>
+      </div>
+      <div class="npright">
+        <button type="button" class="chip mixchip" id="mixChip" title="How songs mix into each other"></button>
+        <button type="button" class="icon sm" id="loveBtn" title="Love this song (L)" aria-label="Love"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+        <button type="button" class="icon sm" id="eqBtn" title="Equalizer" aria-label="Equalizer"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
+        <button type="button" class="icon sm" id="sleepBtn" title="Sleep timer" aria-label="Sleep timer"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button type="button" class="icon sm" id="recBtn" title="Record what's playing" aria-label="Record"><span class="recdot"></span></button>
+        <button type="button" class="icon sm" id="fsBtn" title="Full-screen visualizer (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M21 8V3h-5M16 21h5v-5M3 16v5h5"/></svg></button>
+        <div class="vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+      </div>
+    </div>
+    <div class="wavebox" id="wavebox">
+      <canvas id="bigwave"></canvas>
+      <div class="wtimes"><span id="tPos">0:00</span><span id="tMix"></span><span id="tRem">-0:00</span></div>
+      <div class="wtools">
+        <button type="button" class="chip sm" id="waveMode" title="Whole song, or zoomed in around the playhead">Whole song</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><span id="status" class="muted"></span><span class="muted keys">Space play · Ctrl+Left/Right previous/next · F visualizer · Q up next · ? shortcuts</span></footer>
+</div>
+
+<!-- Full-screen visualizer -->
+<div class="fs" id="fs" hidden>
+  <div class="fsbg" id="fsbg"></div>
+  <canvas id="fsviz"></canvas>
+  <div class="fsinfo">
+    <div class="fsart" id="fsArt"></div>
+    <div>
+      <div class="fstitle" id="fsTitle"></div>
+      <div class="fssub" id="fsSub"></div>
+      <div class="fsnext" id="fsNext"></div>
+    </div>
+  </div>
+  <canvas id="fswave"></canvas>
+  <button type="button" class="fsclose" id="fsClose" aria-label="Close the visualizer" title="Close (F or Esc)">×</button>
+</div>
+
+<div class="menu" id="menu" hidden role="menu"></div>
+<div class="pop" id="pop" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Settings -->
+<div class="scrim" id="setDlg" hidden>
+  <div class="dialog big" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="dlghead"><h3 id="setTitle">Settings</h3><button type="button" class="icon sm" id="setClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="tabs" role="tablist" id="setTabs">
+      <button type="button" role="tab" data-tab="mix" aria-selected="true">Auto-DJ mixing</button>
+      <button type="button" role="tab" data-tab="dj" aria-selected="false">Smart DJ</button>
+      <button type="button" role="tab" data-tab="play" aria-selected="false">Playback</button>
+      <button type="button" role="tab" data-tab="lib" aria-selected="false">Library</button>
+      <button type="button" role="tab" data-tab="show" aria-selected="false">Display</button>
+      <button type="button" role="tab" data-tab="colors" aria-selected="false">Colours</button>
+    </div>
+    <div class="tabpane" id="setPane"></div>
+  </div>
+</div>
+
+<!-- Track info -->
+<div class="scrim" id="infoDlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="dlghead"><h3 id="infoTitle">Song details</h3><button type="button" class="icon sm" id="infoClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="infotop"><div class="infoart" id="iArt"></div><canvas class="infowave" id="iWave"></canvas></div>
+    <div class="infogrid">
+      <label for="iTitle">Title</label><input id="iTitle">
+      <label for="iArtist">Artist</label><input id="iArtist">
+      <label for="iAlbum">Album</label><input id="iAlbum">
+      <label for="iGenre">Genre</label><input id="iGenre">
+      <label for="iYear">Year</label><input id="iYear" class="short">
+      <label for="iComment">Notes</label><input id="iComment">
+      <label>Colour</label><div class="swatches" id="iColor"></div>
+      <label>Details</label><div class="small muted" id="iFacts"></div>
+      <label>File</label><span class="path small" id="iPath"></span>
+    </div>
+    <div class="dlg-actions spread">
+      <button type="button" class="ghost sm" id="iShow">Show in folder</button>
+      <button type="button" class="ghost sm" id="iReanalyse">Analyse again</button>
+      <span class="spacer"></span>
+      <button type="button" class="primary" id="iSave">Save</button>
+    </div>
+    <p class="muted small">Changes are kept in Fusion Music's library; the music file itself isn't changed.</p>
+  </div>
+</div>
+
+<!-- Smart playlist -->
+<div class="scrim" id="smartDlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="smartTitle">
+    <div class="dlghead"><h3 id="smartTitle">Smart playlist</h3><button type="button" class="icon sm" id="smartClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="muted small">Fills itself with every song that matches, and keeps up as your library changes.</p>
+    <div class="infogrid">
+      <label for="sName">Name</label><input id="sName">
+      <label for="sText">Contains</label><input id="sText" placeholder="words in title, artist, album or genre">
+      <label for="sGenre">Genre</label><input id="sGenre" placeholder="any">
+      <label>BPM</label><div class="row gap"><input id="sBpmMin" class="short" inputmode="numeric" placeholder="from"><span class="muted">to</span><input id="sBpmMax" class="short" inputmode="numeric" placeholder="to"></div>
+      <label>Energy</label><div class="row gap"><input id="sEnMin" class="short" inputmode="numeric" placeholder="1"><span class="muted">to</span><input id="sEnMax" class="short" inputmode="numeric" placeholder="10"></div>
+      <label for="sRating">Rating</label><select id="sRating"><option value="0">Any</option><option value="3">3 stars or more</option><option value="4">4 stars or more</option><option value="5">5 stars</option></select>
+      <label for="sAdded">Added</label><select id="sAdded"><option value="0">Any time</option><option value="7">In the last week</option><option value="30">In the last month</option><option value="365">In the last year</option></select>
+      <label for="sPlayed">Plays</label><select id="sPlayed"><option value="any">Any</option><option value="never">Never played</option><option value="often">Played 5+ times</option></select>
+      <label for="sColor">Colour tag</label><select id="sColor"></select>
+      <label for="sLoved">Loved</label><select id="sLoved"><option value="any">Any</option><option value="yes">Loved songs only</option></select>
+      <label for="sSinging">Singing</label><select id="sSinging"><option value="any">Any</option><option value="none">No singing (instrumental, focus)</option><option value="little">A little (under a fifth of the song)</option><option value="lots">Lots (singalongs)</option></select>
+      <label for="sIntro">Intro before the singing</label><select id="sIntro"><option value="0">Any</option><option value="15">15 seconds or more</option><option value="30">30 seconds or more (easy to mix into)</option><option value="60">A minute or more</option></select>
+      <label for="sLimit">Limit</label><select id="sLimit"><option value="0">No limit</option><option value="25">25 songs</option><option value="50">50 songs</option><option value="100">100 songs</option></select>
+    </div>
+    <p class="small" id="sCount"></p>
+    <div class="dlg-actions"><button type="button" class="ghost" id="smartCancel">Cancel</button><button type="button" class="primary" id="smartSave">Save</button></div>
+  </div>
+</div>
+
+<!-- Help -->
+<div class="scrim" id="helpDlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h3 id="helpTitle">Keyboard shortcuts</h3>
+    <dl class="keys">
+      <dt>Space</dt><dd>Play / pause</dd>
+      <dt>Ctrl + Left / Right</dt><dd>Previous / next song (next mixes in quickly)</dd>
+      <dt>Left / Right</dt><dd>Back / forward 5 seconds</dd>
+      <dt>Up / Down</dt><dd>Volume (outside the song list)</dd>
+      <dt>Enter</dt><dd>Play the selected song</dd>
+      <dt>Ctrl + Enter</dt><dd>Play the selected songs next</dd>
+      <dt>F</dt><dd>Full-screen visualizer</dd>
+      <dt>Q</dt><dd>Show or hide Up next</dd>
+      <dt>S / R</dt><dd>Shuffle / repeat</dd>
+      <dt>L</dt><dd>Love the song that's playing</dd>
+      <dt>Alt + 1 - 5</dt><dd>Rate the song that's playing</dd>
+      <dt>Ctrl + F</dt><dd>Search</dd>
+      <dt>Ctrl + A</dt><dd>Select all songs in the list</dd>
+      <dt>Delete</dt><dd>Remove selected songs from a playlist or Up next</dd>
+      <dt>Right-click</dt><dd>Song menu: play next, add to a playlist, colour, details</dd>
+    </dl>
+    <div class="dlg-actions"><button type="button" class="primary" id="helpClose">Got it</button></div>
+  </div>
+</div>
+</body>
+</html>

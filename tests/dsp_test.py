@@ -1,0 +1,26 @@
+import http.server, threading, functools, json
+from playwright.sync_api import sync_playwright
+H = functools.partial(http.server.SimpleHTTPRequestHandler, directory="www")
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8799), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page()
+    pg.on("console", lambda m: print("console:", m.text))
+    pg.goto("http://127.0.0.1:8799/dsp.html")
+    r = pg.evaluate("run()")
+    print(json.dumps(r))
+    ok = []
+    ok.append(("vinyl 1.06x -> 466.4 Hz", abs(r["vinylHz"] - 466.4) < 2))
+    ok.append(("key lock 1.1x keeps 440 Hz", abs(r["keylockHz"] - 440) < 3))
+    ok.append(("key lock 1.1x: clicks every 0.4545 s", len(r["keylockGaps"]) == 7 and all(abs(g - 0.4545) < 0.012 for g in r["keylockGaps"])))
+    ok.append(("pitch +2 -> 493.9 Hz", abs(r["pitchHz"] - 493.9) < 3))
+    ok.append(("pitch +2 keeps tempo (0.5 s)", len(r["pitchGaps"]) == 7 and all(abs(g - 0.5) < 0.012 for g in r["pitchGaps"])))
+    ok.append(("loop repeats the 500 Hz second", all(abs(a - b) <= 3 for a, b in zip(r["loopHz"], [300, 500, 500, 500]))))
+    ok.append(("loop works with key lock too", all(abs(h - 500) < 8 for h in r["loopKeylockHz"])))
+    ok.append(("no clicks in key lock", 0 < r["maxJump"] < 0.06))
+    ok.append(("tempo to 1 and back: no skip", r["switchJump"] < 0.03))
+    ok.append(("tempo to 1 and back: no dip", r["switchMinRms"] > 0.25))
+    for n, k in ok: print(("PASS " if k else "FAIL ") + n)
+    b.close()
+srv.shutdown()

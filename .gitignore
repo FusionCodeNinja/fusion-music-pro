@@ -1,0 +1,7 @@
+/target
+/models
+/dist
+*.mp3
+*.wav
+*.flac
+__pycache__/

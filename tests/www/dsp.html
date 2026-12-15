@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><body><script>
+const SR = 48000;
+function sine(f, secs) { const a = new Float32Array(SR * secs); for (let i = 0; i < a.length; i++) a[i] = 0.5 * Math.sin(2 * Math.PI * f * i / SR); return a; }
+function clicks(interval, secs) { const a = new Float32Array(SR * secs); for (let t = 0; t < secs; t += interval) { const s = Math.round(t * SR); for (let j = 0; j < 480 && s + j < a.length; j++) a[s + j] = 0.8 * Math.sin(2 * Math.PI * 1000 * j / SR) * (1 - j / 480); } return a; }
+function freq(a, from, to) { let z = 0; for (let i = Math.round(from * SR) + 1; i < to * SR; i++) if (a[i - 1] < 0 && a[i] >= 0) z++; return z / (to - from); }
+function onsets(a) { const out = []; let last = -1; for (let i = 0; i < a.length; i++) if (Math.abs(a[i]) > 0.3 && (last < 0 || i - last > SR * 0.2)) { out.push(i / SR); last = i; } return out; }
+async function render(src, secs, setup) {
+  const ctx = new OfflineAudioContext(2, SR * secs, SR);
+  await ctx.audioWorklet.addModule("deck-worklet.js");
+  const messages = [{ type: "load", L: src, R: src }, ...setup, { type: "play" }];
+  const n = new AudioWorkletNode(ctx, "deck", { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { messages } });
+  n.connect(ctx.destination);
+  const buf = await ctx.startRendering();
+  return buf.getChannelData(0);
+}
+window.run = async () => {
+  const r = {};
+  let o = await render(sine(440, 4), 3, [{ type: "keylock", v: false }, { type: "rate", v: 1.06 }]);
+  r.vinylHz = freq(o, 0.5, 2.5);
+  o = await render(sine(440, 6), 4, [{ type: "keylock", v: true }, { type: "rate", v: 1.1 }]);
+  r.keylockHz = freq(o, 0.5, 3.5);
+  o = await render(clicks(0.5, 8), 5, [{ type: "keylock", v: true }, { type: "rate", v: 1.1 }]);
+  const on = onsets(o); r.keylockGaps = on.slice(1, 8).map((t, i) => +(t - on[i]).toFixed(4));
+  o = await render(sine(440, 6), 4, [{ type: "keylock", v: true }, { type: "pitch", v: Math.pow(2, 2 / 12) }]);
+  r.pitchHz = freq(o, 0.5, 3.5);
+  o = await render(clicks(0.5, 8), 5, [{ type: "keylock", v: true }, { type: "pitch", v: Math.pow(2, 2 / 12) }]);
+  const on2 = onsets(o); r.pitchGaps = on2.slice(1, 8).map((t, i) => +(t - on2[i]).toFixed(4));
+  // 300 Hz, then 500, 700, 900 Hz, a second each; loop the 500 Hz second.
+  const steps = new Float32Array(SR * 4); for (let i = 0; i < steps.length; i++) steps[i] = 0.5 * Math.sin(2 * Math.PI * [300, 500, 700, 900][Math.floor(i / SR)] * i / SR);
+  o = await render(steps, 4, [{ type: "keylock", v: false }, { type: "loop", v: [1.0, 2.0] }]);
+  r.loopHz = [freq(o, 0.2, 0.8), freq(o, 1.2, 1.8), freq(o, 2.2, 2.8), freq(o, 3.2, 3.8)].map(Math.round);
+  o = await render(steps, 4, [{ type: "keylock", v: true }, { type: "rate", v: 1.05 }, { type: "loop", v: [1.0, 2.0] }]);
+  r.loopKeylockHz = [freq(o, 2.2, 2.6), freq(o, 3.2, 3.6)].map(Math.round);
+  // Click-free: max sample-to-sample jump on a smooth sine through keylock.
+  o = await render(sine(220, 6), 4, [{ type: "keylock", v: true }, { type: "rate", v: 0.93 }]);
+  let jump = 0; for (let i = SR; i < 3 * SR; i++) jump = Math.max(jump, Math.abs(o[i] - o[i - 1])); r.maxJump = jump;
+  // Tempo going to exactly 1 and away again (ease-back end, sync nudges):
+  // no skip and no dip when the deck changes between direct and key lock.
+  {
+    const ctx = new OfflineAudioContext(2, SR * 4, SR);
+    await ctx.audioWorklet.addModule("deck-worklet.js");
+    const src = sine(220, 6);
+    const n = new AudioWorkletNode(ctx, "deck", { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { messages: [{ type: "load", L: src, R: src }, { type: "keylock", v: true }, { type: "play" }] } });
+    n.connect(ctx.destination);
+    const at = [[1.0, 1.01], [1.8, 1], [2.6, 0.99], [3.2, 1]];
+    for (const [t, v] of at) ctx.suspend(t).then(() => { n.port.postMessage({ type: "nudge", v }); ctx.resume(); });
+    const o = (await ctx.startRendering()).getChannelData(0);
+    let jump = 0, minRms = 1;
+    for (let i = Math.round(0.5 * SR); i < 3.9 * SR; i++) jump = Math.max(jump, Math.abs(o[i] - o[i - 1]));
+    const W = Math.round(0.005 * SR);
+    for (let i = Math.round(0.5 * SR); i + W < 3.9 * SR; i += W) { let e = 0; for (let j = 0; j < W; j++) e += o[i + j] * o[i + j]; minRms = Math.min(minRms, Math.sqrt(e / W)); }
+    r.switchJump = jump; r.switchMinRms = minRms;
+  }
+  return r;
+};
+</script></body>
