@@ -13,10 +13,15 @@ and blends each song into the next on the beat, phrase to phrase, around the sin
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-2b88d8?style=flat-square)
 ![Rust](https://img.shields.io/badge/built%20with-Rust%20%2B%20WebView2-f46623?style=flat-square)
 ![Price: free](https://img.shields.io/badge/price-free-3ddc84?style=flat-square)
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-8a8f98?style=flat-square)
 
 ### [Download for Windows](../../releases/latest) &nbsp;·&nbsp; [Website and demo video](https://fusionmusic.linderfusion.net) &nbsp;·&nbsp; [How it was built](docs/HOW-IT-WAS-BUILT.md)
 
 <br>
+
+<img src="docs/media/fusion-music-pro-demo.gif" alt="Fusion Music Pro blending one song into the next on two waveforms" width="920">
+
+<br><br>
 
 <img src="docs/images/d3-decks-mixing.png" alt="Fusion Music Pro mixing Night Drive into Deep Current on two decks" width="920">
 
@@ -208,5 +213,4 @@ and the [Inter](https://rsms.me/inter/) typeface. Their licences are in [`licens
 
 ## Licence
 
-Fusion Music Pro is free to download and use.
-The source is published so you can read it and learn from it. Copyright (c) 2026 LinderFusion Tech, all rights reserved.
+Fusion Music Pro is free to download and use. The source code is under the [MIT licence](LICENSE): read it, learn from it, build on it. The third-party parts keep their own licences, all in [`licenses/`](licenses).
