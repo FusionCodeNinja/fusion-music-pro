@@ -24,6 +24,16 @@ and blends each song into the next on the beat, phrase to phrase, around the sin
 
 <br>
 
+## Watch the promo
+
+<div align="center">
+
+<a href="docs/media/fusion-music-pro-promo.mp4"><img src="docs/media/promo-poster.jpg" alt="Play the one-minute Fusion Music Pro promo video" width="920"></a>
+
+**[Play the one-minute promo](docs/media/fusion-music-pro-promo.mp4)** &nbsp;·&nbsp; full 1080p copy on the [release page](../../releases/latest)
+
+</div>
+
 ## What it does
 
 Point it at your music folders. It listens to every song once, in the background, and works out the
