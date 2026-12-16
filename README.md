@@ -198,8 +198,7 @@ See [CHANGELOG.md](CHANGELOG.md). Six releases, 1.0 to 1.5.1.
 
 ## Credits
 
-Made by [LinderFusion Tech](https://linderfusion.net). Designed and directed by its founder,
-written in partnership with [Claude Code](https://claude.com/claude-code).
+Made by [LinderFusion Tech](https://linderfusion.net).
 
 Third-party parts, with thanks: [FFmpeg](https://ffmpeg.org), [Spleeter](https://github.com/deezer/spleeter) by Deezer,
 [tract](https://github.com/sonos/tract) by Sonos, [RustFFT](https://github.com/ejmahler/RustFFT),

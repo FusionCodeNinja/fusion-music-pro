@@ -3,13 +3,12 @@
 Fusion Music Pro went from an idea to version 1.5.1 in one day, 6 December 2026. This is the honest
 account of how: what was asked for, what was built, what broke, and what is still not proven.
 
-It was built by one person and an AI working as a pair. The founder of LinderFusion Tech decided
-what the app should be and judged every result. [Claude Code](https://claude.com/claude-code) wrote the
-code, ran the tests and reported back. Every version below started with a plain-English request.
+Every version below started with a plain-English request from the founder of LinderFusion Tech,
+who decided what the app should be and judged every result.
 
 ## The starting point
 
-The day before, the same pair had built a DJ tool: two decks, a mixer, hot cues, loops. It worked, and
+The day before, LinderFusion Tech had built a DJ tool: two decks, a mixer, hot cues, loops. It worked, and
 it was the wrong product. The request that started this app was:
 
 > A music organiser and player, not a DJ tool. Keep the big waveform. Give every song a colour.
@@ -74,7 +73,7 @@ style of Shazam, which compares the exact pattern of peaks in time. Different so
 
 > Have the whole app reviewed, then fix what it finds.
 
-A second AI read every line of the source, read-only, and wrote a report: 11 mixing faults, 10 ways a
+An independent review read every line of the source and produced a report: 11 mixing faults, 10 ways a
 big library would grind, 13 wrong results. Nearly all were fixed. The largest was DJ order on a big
 library: about 30 minutes for 20,000 songs, down to about 9 seconds in a background worker.
 
