@@ -35,7 +35,7 @@ and blends each song into the next on the beat, phrase to phrase, around the sin
 
 <a href="https://fusioncodeninja.github.io/fusion-music-pro/"><img src="docs/media/promo-poster.jpg" alt="Play the one-minute Fusion Music Pro promo video" width="920"></a>
 
-**[Play the one-minute promo](https://fusioncodeninja.github.io/fusion-music-pro/)** &nbsp;·&nbsp; full 1080p copy on the [release page](../../releases/latest)
+**[Play the one-minute promo](https://fusioncodeninja.github.io/fusion-music-pro/)** &nbsp;·&nbsp; [the party cut](https://fusioncodeninja.github.io/fusion-music-pro/#party) &nbsp;·&nbsp; [the short reel](https://fusioncodeninja.github.io/fusion-music-pro/#reel) &nbsp;·&nbsp; full 1080p copy on the [release page](../../releases/latest)
 
 </div>
 
