@@ -9,7 +9,7 @@
 It organises your library, draws every song as a big coloured waveform,
 and blends each song into the next on the beat, phrase to phrase, around the singing.
 
-![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-ff2d87?style=flat-square)
+![Version 1.6.0](https://img.shields.io/badge/version-1.6.0-ff2d87?style=flat-square)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-2b88d8?style=flat-square)
 ![Rust](https://img.shields.io/badge/built%20with-Rust%20%2B%20WebView2-f46623?style=flat-square)
 ![Price: free](https://img.shields.io/badge/price-free-3ddc84?style=flat-square)
@@ -51,6 +51,9 @@ Then you press play, and it does the rest.
 | **Listens for the singing** | It waits for the last words before it leaves a song, and times the new song so its first words land as the mix ends. Two voices never sing over each other. |
 | **Two decks you can read** | The playing song on top, the incoming song below, on one scrolling timeline, with the mix zone, both volume curves, both beat grids and a countdown. |
 | **Picks the next song** | When the queue runs out, Smart DJ chooses what fits: tempo, key, energy, artist spacing. It tells you why it picked it. |
+| **Harmonic mixing** | A key wheel of your whole library. Pick a song and see every song that goes with it by key, tempo and energy, including the ones that fit once pitched a semitone or two. |
+| **Cue points** | Up to eight per song, found for you: the start, the drop, the breakdown, where the singing comes in, the outro. Click one or press 1 to 8 to jump there. |
+| **Mashups** | Lay one song over another. The second is matched to the first one's tempo, pitched to a key that fits and started on the bar. Record the result to a file. |
 | **Knows a clean edit from a dirty one** | Finds different versions of the same song by name, by tag and by sound, and plays only the one you prefer. |
 | **Learns from your skips** | Songs and pairs you skip early get played less. |
 | **A real library** | Songs, albums, artists, genres, a folder tree, playlists, smart playlists, ratings, colour tags, duplicates, play history and M3U import and export. |
@@ -98,6 +101,10 @@ The two decks show what the DJ is about to do, before it does it.
 <td><img src="docs/images/24-colours-tab.png" alt="Colours"><br><sub><b>Colours</b> for every part of the window</sub></td>
 </tr>
 <tr>
+<td><img src="docs/images/40-harmonic-mixing.png" alt="Harmonic mixing"><br><sub><b>Harmonic mixing</b>: the key wheel and the songs that fit</sub></td>
+<td><img src="docs/images/41-mashup.png" alt="Mashup builder"><br><sub><b>Mashups</b>: two songs, one tempo, one key</sub></td>
+</tr>
+<tr>
 <td><img src="docs/images/15-visualizer.png" alt="Visualizer"><br><sub><b>Full-screen visualizer</b></sub></td>
 <td><img src="docs/images/d5-fullscreen.png" alt="Full-screen decks"><br><sub><b>Full-screen decks</b></sub></td>
 </tr>
@@ -105,7 +112,7 @@ The two decks show what the DJ is about to do, before it does it.
 
 ## Install
 
-1. Download **FusionMusic-Pro-1.5.1.zip** from [Releases](../../releases/latest).
+1. Download **FusionMusic-Pro-1.6.0.zip** from [Releases](../../releases/latest).
 2. Unzip it anywhere (Documents is fine). Keep the `tools` folder next to `FusionMusic.exe`.
 3. Double-click `FusionMusic.exe` and pick your music folders.
 
@@ -199,7 +206,7 @@ What has **not** been tested, said plainly:
 
 ## Version history
 
-See [CHANGELOG.md](CHANGELOG.md). Six releases, 1.0 to 1.5.1.
+See [CHANGELOG.md](CHANGELOG.md). Seven releases, 1.0 to 1.6.0.
 
 ## Credits
 

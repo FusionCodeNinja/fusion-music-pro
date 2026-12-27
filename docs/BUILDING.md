@@ -52,6 +52,7 @@ The simplest route is to copy the `tools` folder out of a [release zip](../../..
 cargo test                      # analysis, fingerprint, library (runs on Linux)
 node tests/smartdj_test.js      # version naming rules and the song picker
 node tests/mixplan_test.js      # the phrase engine
+node tests/harmonic_test.js     # key matching, tempo fit and cue points
 ```
 
 The `tests/ui_*.py` scripts drive the real exe on a Windows machine over the Chrome DevTools Protocol,

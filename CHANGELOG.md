@@ -1,7 +1,22 @@
 # Changelog
 
-All six releases were built on the same day, 6 December 2026. Each one was tested on a Windows test
+Releases 1.0 to 1.5.1 were built on the same day, 6 December 2026; 1.6.0 followed on 27 December. Each one was tested on a Windows test
 machine before it shipped. The story behind them is in [docs/HOW-IT-WAS-BUILT.md](docs/HOW-IT-WAS-BUILT.md).
+
+## 1.6.0: harmonic mixing, cue points and mashups
+
+- **Harmonic mixing view.** A key wheel shows how many of your songs sit in each key. Pick a song and
+  the keys that go with it light up, beside a ranked list of the songs that fit by key, tempo and
+  energy. Half and double time count as a tempo match, and songs that fit once pitched up or down a
+  semitone or two are found as well. Each one can be played next or opened in a mashup.
+- **Cue points.** Every song gets up to eight cues worked out from its bars, phrases and waveform:
+  the start, the end of the intro, the drops, the breakdown, where the singing comes in, the outro.
+  They sit on the waveform. Click one or press 1 to 8 to jump. Shift+click sets your own, and a
+  right-click brings the automatic ones back.
+- **Mashup builder.** Song A plays as it is. Song B is stretched to A's tempo, pitched to the key
+  that fits best and started on a bar line. Choose where each song starts, set both volumes, cut B's
+  bass, nudge B by a beat or by 10 ms, and record the result to a file.
+- Other versions of the same song are left out of the match lists, as Smart DJ would skip them.
 
 ## 1.5.1
 

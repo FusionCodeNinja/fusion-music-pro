@@ -1,7 +1,7 @@
 # Fusion Music Pro: music library, big waveforms and a player that mixes your playlists.
 [package]
 name = "fusionmusic"
-version = "1.5.1"
+version = "1.6.0"
 edition = "2021"
 description = "Fusion Music Pro: organise, see and play your music, with DJ-style transitions"
 

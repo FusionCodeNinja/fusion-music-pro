@@ -10,6 +10,8 @@
 <script src="viz.js" defer></script>
 <script src="smartdj.js" defer></script>
 <script src="mixplan.js" defer></script>
+<script src="harmonic.js" defer></script>
+<script src="harmony-ui.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -72,6 +74,7 @@
       <canvas id="bigwave"></canvas>
       <div class="wtimes"><span id="tPos">0:00</span><span id="tMix"></span><span id="tRem">-0:00</span></div>
       <div class="wtools">
+        <div class="cuebar" id="cueBar" role="group" aria-label="Cue points"></div>
         <button type="button" class="chip sm" id="waveMode" title="Whole song, or zoomed in around the playhead">Whole song</button>
       </div>
     </div>
@@ -173,6 +176,7 @@
     <h3 id="helpTitle">Keyboard shortcuts</h3>
     <dl class="keys">
       <dt>Space</dt><dd>Play / pause</dd>
+      <dt>1 to 8</dt><dd>Jump to a cue point (Shift+click a cue to set it)</dd>
       <dt>Ctrl + Left / Right</dt><dd>Previous / next song (next mixes in quickly)</dd>
       <dt>Left / Right</dt><dd>Back / forward 5 seconds</dd>
       <dt>Up / Down</dt><dd>Volume (outside the song list)</dd>

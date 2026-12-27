@@ -601,7 +601,7 @@ dependencies = [
 
 [[package]]
 name = "fusionmusic"
-version = "1.5.1"
+version = "1.6.0"
 dependencies = [
  "rustfft",
  "serde_json",

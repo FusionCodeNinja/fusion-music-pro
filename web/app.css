@@ -379,3 +379,82 @@ body.filedrag .src.drop { background: color-mix(in srgb, var(--accent) 18%, tran
 .fchip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 .fchip small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .fchip:hover { border-color: var(--accent); }
+
+/* ---- cue points (on the waveform) ---- */
+.cuebar { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.cue { display: inline-flex; align-items: center; gap: 5px; background: color-mix(in srgb, var(--sunk) 75%, transparent); border-left: 3px solid var(--muted); border-radius: 5px; padding: 2px 7px 2px 5px; }
+.cue b { font-variant-numeric: tabular-nums; }
+.cue span { font-weight: 600; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cue.empty { opacity: .45; border-left-color: var(--line); }
+.cue.k-start { border-left-color: #3ddc97; }
+.cue.k-build { border-left-color: #3d8bff; }
+.cue.k-drop { border-left-color: #ff2e88; }
+.cue.k-break { border-left-color: #c04dff; }
+.cue.k-vocal { border-left-color: #ffb020; }
+.cue.k-outro { border-left-color: #9a9ab5; }
+.cue.k-own { border-left-color: var(--ink); }
+.cue:hover { border-color: var(--muted); opacity: 1; }
+.cue:focus-visible, .seg:focus-visible, .mpick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---- harmonic mixing ---- */
+.view.harmv { overflow: hidden; }
+.harm { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 18px; height: 100%; padding: 4px 18px 12px; }
+.hside { display: flex; flex-direction: column; gap: 8px; overflow: auto; min-height: 0; }
+.camwheel { width: 100%; max-width: 250px; height: auto; flex: none; align-self: center; }
+.camwheel .seg { cursor: pointer; }
+.camwheel .seg path { stroke: var(--surface); stroke-width: 1.5; }
+.camwheel .seg.far path { opacity: .22; }
+.camwheel .seg.rel-boost path, .camwheel .seg.rel-semitone path, .camwheel .seg.rel-diagonal path { opacity: .6; }
+.camwheel .seg.rel-same path { stroke: var(--ink); stroke-width: 3.5; }
+.camwheel .seg.picked path { stroke: var(--accent); stroke-width: 3.5; opacity: 1; }
+.camwheel .seg:hover path { opacity: 1; }
+.camwheel text { text-anchor: middle; pointer-events: none; fill: #0b0b0b; }
+.camwheel .wk { font-size: 12px; font-weight: 800; }
+.camwheel .wc { font-size: 9.5px; font-weight: 700; opacity: .75; }
+.camwheel .seg.far text { fill: var(--muted); }
+.camwheel .wmid { fill: var(--ink); font-size: 22px; font-weight: 800; }
+.camwheel .wmid2 { fill: var(--muted); font-size: 9.5px; }
+.hopt { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.hopt select, .mash select { background: var(--sunk); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.hmain { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.hnote { margin: 0 0 6px; }
+.hlist { flex: 1; overflow: auto; min-height: 0; border: 1px solid var(--line); border-radius: var(--r-md); }
+.hrow { display: grid; grid-template-columns: minmax(0, 1fr) auto 56px auto; gap: 3px 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.hrow:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.hsong { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.hsong b { font-size: 13.5px; flex: 0 1 auto; }
+.hsong b, .hsong small, .hfit { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hsong small { color: var(--muted); flex: 1 1 0; }
+.hkey { display: flex; align-items: center; gap: 4px; }
+.hkey i { color: var(--muted); font-style: normal; }
+.hfit { grid-column: 1 / -1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hscore { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.hscore i { display: block; height: 100%; background: var(--accent); }
+.hscore:empty { background: none; }
+.hacts { display: flex; gap: 5px; justify-content: flex-end; }
+
+/* ---- mashup ---- */
+.dialog.mash { width: min(900px, 100%); height: min(760px, calc(100vh - 32px)); }
+.mashbody { display: flex; flex-direction: column; gap: 10px; overflow: auto; min-height: 0; }
+.mside { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; background: var(--sunk); display: flex; flex-direction: column; gap: 7px; }
+.mtop { display: flex; align-items: center; gap: 12px; }
+.mtag { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); flex: none; width: 190px; }
+.mname { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.mname b, .mname small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mname small { color: var(--muted); }
+.mwave { width: 100%; height: 54px; display: block; cursor: pointer; border-radius: 6px; background: color-mix(in srgb, var(--ground) 70%, transparent); }
+.mctl, .mfitline, .macts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12.5px; }
+.mctl label, .mfitline label { display: inline-flex; align-items: center; gap: 7px; }
+.mctl label span, .mfitline > span:first-child { color: var(--muted); }
+.mfit { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px; }
+.mfitline > span:first-child { width: 56px; flex: none; }
+.mfitline i { color: var(--muted); font-style: normal; }
+.mfit .good { color: #3ddc97; }
+.mfit .bad { color: var(--bad); }
+.mpicks { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
+.mpick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.mpick:hover { border-color: var(--muted); }
+.mpick b, .mpick small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpick small { color: var(--muted); font-size: 11.5px; }
+.mpick .kcell { grid-row: 1; grid-column: 2; align-self: center; }
+.mpick small:last-child { grid-column: 1 / -1; }

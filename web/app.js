@@ -1,6 +1,7 @@
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
+  let HUI = null; // harmonic mixing, cues and mashups (harmony-ui.js)
   const h = (tag, attrs = {}, kids = []) => {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -29,6 +30,7 @@
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     smart: '<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
     mix: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>',
   };
 
   // One shared collator: localeCompare with options builds one per call,
@@ -1909,6 +1911,7 @@
       sideItem("genres", "Genres", "genres", null, go({ kind: "genres", src: "genres" })),
       sideItem("folders", "Folders & storage", "folders", null, go({ kind: "folders", src: "folders" })),
       sideItem("insights", "Insights", "insights", null, go({ kind: "insights", src: "insights" })),
+      sideItem("harmonic", "Harmonic mixing", "wheel", null, go({ kind: "harmonic", src: "harmonic" })),
       h("h5", { text: "Collections" }),
       sideItem("recent", "Recently added", "recent", all.filter((t) => now - (t.added || 0) < 30 * 86400).length, go({ kind: "songs", src: "recent", title: "Recently added" })),
       sideItem("loved", "Loved", "loved", all.filter((t) => t.loved).length, go({ kind: "songs", src: "loved", title: "Loved songs" })),
@@ -2071,6 +2074,7 @@
     if (v.kind === "insights") return renderInsights();
     if (v.kind === "history") return renderHistory();
     if (v.kind === "dupes") return renderDupes();
+    if (v.kind === "harmonic" && HUI) return HUI.render();
   };
 
   // Songs table.
@@ -2506,7 +2510,9 @@
       { label: t.loved && !many ? "Unlove" : "Love", fn: () => ids.forEach((id) => setLoved(tracks.get(id), !(t.loved && !many))) },
       "-",
     ];
-    if (!many) items.push({ label: "Song details…", fn: () => openInfo(t.id) }, { label: "Show in folder", fn: () => call("show_file", { id: t.id }).catch((e) => toast(e.message)) });
+    if (!many) items.push({ label: "Find songs that mix with this", fn: () => HUI && HUI.open(t.id) }, { label: "Make a mashup with this…", fn: () => HUI && HUI.openMash(t.id, null) });
+    if (!many && HUI && HUI.mash.A.t && HUI.mash.A.t.id !== t.id) items.push({ label: `Use in a mashup with "${HUI.mash.A.t.title}"`, fn: () => HUI.openMash(HUI.mash.A.t.id, t.id) });
+    if (!many) items.push("-", { label: "Song details…", fn: () => openInfo(t.id) }, { label: "Show in folder", fn: () => call("show_file", { id: t.id }).catch((e) => toast(e.message)) });
     items.push({ label: "Analyse again", fn: () => { call("analyse", { ids, resetGrid: true }); toast("Analysing again."); } });
     if (view.playlist) {
       const pl = playlists.find((p) => p.name === view.playlist);
@@ -3259,6 +3265,12 @@
     status(`${tracks.size} songs`);
     requestAnimationFrame(frame);
   });
+  HUI = window.HarmonyUI({
+    $, h, tracks, toast, fmt, btn, viewHead, art, menu, songMenu, camColor, songColor, getWave, songPhrases, update, playNext, togglePlay, seekTo, spos, curTrack, curSlot, audio, startRec, stopRec,
+    hasWave: (id) => waveCache.has(id), sameSong: (a, b) => isOtherVersion(a, [b]), ac: () => ac, bus: () => bus, isPlaying: () => playingNow, recOn: () => recOn,
+    blocked: (e) => typing(e) || ["setDlg", "infoDlg", "smartDlg", "helpDlg"].some((id) => !$(id).hidden) || window.Look.isOpen(),
+    go: (v) => { $("search").value = ""; view = v; selected.clear(); buildSide(); renderView(); },
+  });
   // For automated tests (test builds reach the page over CDP).
-  window.__fmp = { tracks, slots, spos, get queue() { return queue; }, get playlists() { return playlists; }, get folders() { return folders; }, get qi() { return qi; }, get trans() { return trans; }, get plan() { return plan; }, get prefs() { return prefs; }, get list() { return list; }, playList, next, prev, togglePlay, seekTo, setPrefs, makePlan, djOrder, djPick, fam, call, playNext, addToQueue, get djRecent() { return djRecent; }, curSlot, otherSlot, get playing() { return playingNow; }, songColor, startRec, stopRec };
+  window.__fmp = { tracks, slots, spos, get queue() { return queue; }, get playlists() { return playlists; }, get folders() { return folders; }, get qi() { return qi; }, get trans() { return trans; }, get plan() { return plan; }, get prefs() { return prefs; }, get list() { return list; }, playList, next, prev, togglePlay, seekTo, setPrefs, makePlan, djOrder, djPick, fam, call, playNext, addToQueue, get djRecent() { return djRecent; }, curSlot, otherSlot, get playing() { return playingNow; }, songColor, startRec, stopRec, get harm() { return HUI; }, get analyser() { return analyser; }, get view() { return view; } };
 })();

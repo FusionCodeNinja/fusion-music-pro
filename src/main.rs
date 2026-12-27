@@ -28,6 +28,8 @@ pub fn web_file(path: &str) -> Option<(&'static [u8], &'static str)> {
         "viz.js" => (include_bytes!("../web/viz.js"), "text/javascript"),
         "smartdj.js" => (include_bytes!("../web/smartdj.js"), "text/javascript"),
         "mixplan.js" => (include_bytes!("../web/mixplan.js"), "text/javascript"),
+        "harmonic.js" => (include_bytes!("../web/harmonic.js"), "text/javascript"),
+        "harmony-ui.js" => (include_bytes!("../web/harmony-ui.js"), "text/javascript"),
         "djworker.js" => (include_bytes!("../web/djworker.js"), "text/javascript"),
         "theme.js" => (include_bytes!("../../mediagrab/shared/theme.js"), "text/javascript"),
         "theme.css" => (include_bytes!("../../mediagrab/shared/theme.css"), "text/css"),
